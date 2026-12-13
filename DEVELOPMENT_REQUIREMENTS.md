@@ -1,6 +1,6 @@
 # Remote Visual Hab 2.0 — Development Requirements
 
-[Project Instructions](PROJECT_INSTRUCTIONS.md) · [Functional Concept V1.0](FUNCTIONAL_CONCEPT.md)
+[Project Instructions](PROJECT_INSTRUCTIONS.md) · [Functional Concept](FUNCTIONAL_CONCEPT.md)
 
 ## 1. Назначение и управление требованиями
 
@@ -91,4 +91,4 @@ RVH 2.0 разрабатывается заново с учётом опыта �
 
 ## 6. Статус
 
-Stage I: 19 глав и итоговые решения аудита согласованы; итоговые документы подготовлены для публикации. Подтверждение публикации — фактический коммит в main. Stage II и Stage III не начаты. Актуальный функциональный статус и открытые вопросы — FUNCTIONAL_CONCEPT.md.
+Stage I завершён и опубликован коммитом 15c2ed2173a4b70d1b42680af9b8962594d8fee9. Stage II начат: аудит старого пульта и Main Controller, согласована поправка Power Management. Измеренный baseline — [MCU Baseline](docs/registers/MCU_Baseline.md); результаты и ограничения — [Main Controller](docs/ru/01_Main_Controller.md). Stage III не начат. Актуальные функциональные требования и открытые вопросы — FUNCTIONAL_CONCEPT.md.
