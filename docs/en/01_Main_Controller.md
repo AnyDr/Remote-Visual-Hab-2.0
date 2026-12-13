@@ -2,7 +2,7 @@
 
 **Status:** approved design principles; initial hardware qualification partially completed. Not a description of a finished firmware.
 
-[Functional Concept](../../FUNCTIONAL_CONCEPT.md) · [Measured baseline and evidence](../registers/MCU_Baseline.md) · [Русский](../ru/01_Main_Controller.md)
+[Functional Concept](../../FUNCTIONAL_CONCEPT.md) · [Measured baseline and evidence](../registers/MCU_Baseline.md) · [Legacy driver audit and resource map](../registers/Legacy_Hardware_Audit.md) · [Русский](../ru/01_Main_Controller.md)
 
 ## 1. Platform and scope
 

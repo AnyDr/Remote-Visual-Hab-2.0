@@ -2,7 +2,7 @@
 
 **Статус:** согласованные принципы проектирования; первичная аппаратная квалификация выполнена частично. Не описание готовой прошивки.
 
-[Функциональная концепция](../../FUNCTIONAL_CONCEPT.md) · [Измеренный baseline и доказательства](../registers/MCU_Baseline.md) · [English](../en/01_Main_Controller.md)
+[Функциональная концепция](../../FUNCTIONAL_CONCEPT.md) · [Измеренный baseline и доказательства](../registers/MCU_Baseline.md) · [Аудит исходных драйверов и карта ресурсов](../registers/Legacy_Hardware_Audit.md) · [English](../en/01_Main_Controller.md)
 
 ## 1. Платформа и границы
 

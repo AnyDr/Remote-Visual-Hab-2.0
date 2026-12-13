@@ -1,4 +1,4 @@
-# Remote Visual Hab 2.0 — Functional Concept V1.0
+# Remote Visual Hab 2.0 — Functional Concept V1.1
 
 [Project Instructions](PROJECT_INSTRUCTIONS.md) · [Development Requirements](DEVELOPMENT_REQUIREMENTS.md)
 

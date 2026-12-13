@@ -99,7 +99,7 @@ TWDT_IDLE_1=ESP_OK
 --- FINAL HEAP ---
 INTERNAL_8BIT: total=400100 free=382704 minimum_free=375840 largest=319488 bytes
 INTERNAL_DMA: total=391932 free=374916 minimum_free=368052 largest=319488 bytes
-PSRAM_8BIT: total=8388608 free=8386192 minimum_free=8386192 largest=8124044 bytes
+PSRAM_8BIT: total=8388608 free=8386192 minimum_free=8124044 largest=8257536 bytes
 NOTE: capability pools overlap; do not sum them.
 NOT TESTED: DFS sweep, current/energy, sleep/wakeup, ULP, physical GPIO availability, watchdog fault injection, temperature accuracy.
 ========== RVH MCU PROBE V1.0 END ==========
@@ -109,4 +109,4 @@ I (3199) main_task: Returned from app_main()
 
 ## Interpretation
 
-Physical Flash size: 16 MiB. PSRAM size: 8 MiB. Flash JEDEC ID identifies Winbond manufacturer and capacity; exact part suffix is not established by this ID alone. Both cores ran their assigned test tasks; approximate frequencies are not calibrated clock measurements. PSRAM boot memory test and 256 KiB two-pattern sample passed. Initial internal 8-bit free heap: 383064 B; internal DMA free heap: 375276 B; PSRAM free heap: 8386192 B. Pools overlap. Final internal free heap decreased by 360 B; PSRAM free bytes unchanged, largest block decreased by 133492 B. One run cannot establish a leak or long-term fragmentation. Die temperature functionality confirmed at one observed temperature; accuracy and full range not qualified. Watchdog configuration and idle task subscription status confirmed; no fault injection. No sleep, power, GPIO or ULP qualification.
+Physical Flash size: 16 MiB. PSRAM size: 8 MiB. Flash JEDEC ID identifies Winbond manufacturer and capacity; exact part suffix is not established by this ID alone. Both cores ran their assigned test tasks; approximate frequencies are not calibrated clock measurements. PSRAM boot memory test and 256 KiB two-pattern sample passed. Initial internal 8-bit free heap: 383064 B; internal DMA free heap: 375276 B; PSRAM free heap: 8386192 B. Pools overlap. Final internal free heap decreased by 360 B; PSRAM free bytes and largest block remained unchanged. PSRAM minimum free was 8124044 B during the test, consistent with temporary allocation. One run cannot establish absence or presence of a long-term leak or fragmentation. Die temperature functionality confirmed at one observed temperature; accuracy and full range not qualified. Watchdog configuration and idle task subscription status confirmed; no fault injection. No sleep, power, GPIO or ULP qualification.
