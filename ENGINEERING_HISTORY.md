@@ -1,0 +1,21 @@
+# Remote Visual Hab 2.0 — starting again
+
+## 12 December 2026 · What should happen when we pick it up?
+
+### DEC-001 — Start with the person using the remote
+
+The previous remote could already talk to lamps. We wanted to pick up the new one, see which devices were reachable and use the touchscreen without wondering whether an old value was still current. We kept [the old remote](https://github.com/AnyDr/Remote) as evidence and wrote a fresh [functional concept](FUNCTIONAL_CONCEPT.md) before choosing what to reuse (15c2ed2).
+
+A device can answer a short check while the remote still has stale settings. We therefore separated contact from synchronisation. This was especially important after sleep.
+
+## 13 December · Check the board we actually have
+
+### DEC-002 — Separate everyday standby from deep sleep
+
+We wanted touch and movement to wake the remote during ordinary use. Leaving every peripheral awake would work against the battery goal. We separated the inactivity stages and left the deepest wake path subject to the board wiring (68ba138). A power button is useful there only if the existing hardware supports it.
+
+The [MCU probe](docs/registers/MCU_Baseline.md) booted once with ESP-IDF 5.5.1 and reported an ESP32-S3 with 16 MB flash. It ran without the application peripheral drivers. That gave us a baseline for comparing the old sources with the board (e78e39b). Wake behaviour, battery life and the final memory budget still need evidence from the integrated device.
+
+---
+
+The initial review on 20 December 2026 covers the evidence available so far. Earlier costs and hours remain incomplete.
