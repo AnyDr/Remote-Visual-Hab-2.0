@@ -73,3 +73,7 @@ The [touch design](docs/en/03_Display_and_Touch_System.md#035--touch-controller)
 ### DEC-015 — Preserve touch wake before Deep Sleep
 
 The [display power plan](docs/en/03_Display_and_Touch_System.md#036--display--touch-power-management) compares three panel modes because touch availability during LCD Sleep is unverified. First-image timing and the backlight ramp will be measured separately during power qualification.
+
+### DEC-016 — Share display and power test evidence
+
+The [display qualification plan](docs/en/03_Display_and_Touch_System.md#037--diagnostics--hardware-qualification) reuses sleep and wake measurements under matching conditions. Performance and endurance targets remain provisional. Hardware tests are pending.

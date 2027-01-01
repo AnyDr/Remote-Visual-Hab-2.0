@@ -65,4 +65,18 @@ Before sleep stop animations, drain DMA, save context, fade out, set the LCD mod
 
 Provisional first-correct-image targets in ms are IDLE ≤50, SCREEN OFF ≤200, STANDBY ≤300, DEEP SLEEP ≤1500 and cold boot ≤2500. Measure time to target brightness separately. Under 02.6 check image retention, reinitialisation needs, board current, flashes, artefacts, false wakes and repeatability. Tests pending.
 
-Next is 03.7 Diagnostics & Hardware Qualification.
+## 03.7 — Diagnostics & Hardware Qualification
+
+Plan approved. All checks NOT TESTED. Defer probe implementation until hardware planning is complete. Combine with [02.6](02_Power_Supply_and_Battery_Management.md), HW-T03/04 and PM-T01/02/05/06/08/09/10. Reuse evidence under identical conditions.
+
+Basic monitoring within each power state covers LCD and touch health, display mode, requested brightness, DMA and I²C errors and recoveries. Developer diagnostics cover FPS, frame, render and DMA timing, queue, timeouts, bytes, estimated QSPI use, memory and cache, touch points, latency, gesture and owner, wake latency and count. Independently switchable overlays show FPS, hitboxes, touch points and traces, dirty regions and object boundaries.
+
+| ID | Checks |
+|---|---|
+| DSP-T01–03 | Initialisation and resolution, RGB565/666/888, gradients and transparency |
+| DSP-T04–07 | QSPI 40/80 MHz, DMA 16/24/32 rows, full and partial updates, TE and tearing |
+| DSP-T08–12 | PWM and gamma, accuracy to edges, multi-touch and hardware gestures, input latency, gesture conflicts |
+| DSP-T13–15 | Current by mode, sleep/wake cycles, transfer and touch error recovery |
+| DSP-T16–17 | Memory stability across screen changes, simultaneous graphics, radio, audio and microSD |
+
+Provisional targets are 60 FPS in animations, ≥30 FPS in complex scenes and touch-to-visual ≤100 ms. Run 1000 sleep/wake cycles and 1000 screen changes. Zero unintended wake commands, unhandled DMA errors or uncontrolled resets. No sustained memory growth after warm-up. Agree scenes, conditions, methods and final criteria before testing.
