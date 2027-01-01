@@ -81,3 +81,9 @@ The [display qualification plan](docs/en/03_Display_and_Touch_System.md#037--dia
 ### DEC-017 — Keep motion effects independent of wake detection
 
 [Motion and orientation](docs/en/04_Motion_and_Orientation_System.md) includes optional auto-rotation, face-down blanking and decorative parallax. Disabling rotation must remove its workload while preserving pickup detection. The expander wake path remains unverified.
+
+## 1 January 2027 · Session checkpoint
+
+The rotary study, power plan, display and touch plan and initial IMU decisions are documented through fb52c5e. The user confirmed seven hours for this date in the project Worklog. No purchases were reported. No new firmware or hardware tests were run.
+
+Resume [hardware planning](DEVELOPMENT_REQUIREMENTS.md) after 04.2 with motion filtering, wake routing, diagnostics and qualification criteria, then audio. Chapters 05–14 lead to the integrated resource review, BOM and test matrix. New probe programs wait until hardware planning is complete.
