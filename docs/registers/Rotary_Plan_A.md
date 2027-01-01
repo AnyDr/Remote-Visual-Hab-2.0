@@ -7,7 +7,7 @@
 
 Keep the existing Waveshare ESP32-S3-Touch-LCD-1.46, 412 × 412 touchscreen and portable battery-powered form factor. Explore a stationary screen, fixed grip and independently rotating outer ring with passive mechanical detents. The user considers tactile clicks sufficient. A motor, FOC, active force feedback and a second MCU are outside this baseline. Design for use in the hand. Verify single-hand reach with a mock-up.
 
-[Functional Concept V1.1](../../FUNCTIONAL_CONCEPT.md) FC-05 currently assigns all normal non-voice input to touch. Introducing rotation requires an agreed FC-05 amendment before implementation. Ring press, gestures, step mapping, wake on rotation and any change to FC-13 remain open. No hardware modification, purchase or firmware change follows from this record.
+[Functional Concept V1.1](../../FUNCTIONAL_CONCEPT.md) FC-05 currently assigns all normal non-voice input to touch. Introducing rotation requires an agreed FC-05 amendment before implementation. Ring press, gestures and step mapping remain open. [Power states](../en/02_Power_Supply_and_Battery_Management.md#025--power-states) include rotation wake before Deep Sleep if integrated and qualified. Align FC-13 before implementation. No hardware modification, purchase or firmware change follows from this record.
 
 ## 2. Mechanical envelope and interfaces
 

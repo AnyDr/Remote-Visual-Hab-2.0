@@ -41,3 +41,7 @@ The user approved the [power controls](docs/en/02_Power_Supply_and_Battery_Manag
 ### DEC-007 — Keep battery diagnostics simple
 
 An earlier recharge is acceptable if the displayed estimate is conservative. [Battery monitoring](docs/en/02_Power_Supply_and_Battery_Management.md#024--battery-monitoring) uses the onboard ADC as the design baseline. We left dedicated gauging and runtime prediction out of scope while retaining independent protection requirements. Measurement accuracy remains unverified.
+
+### DEC-008 — Set adjustable inactivity thresholds
+
+The [power states](docs/en/02_Power_Supply_and_Battery_Management.md#025--power-states) use a single inactivity clock. The latest wake table takes precedence for a short Power press in IDLE. The first touch or rotation on a dark screen must not send a command. Wake behaviour and energy use await qualification.

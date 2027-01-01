@@ -89,8 +89,8 @@ References: [WPC — components and subsystems](https://www.wirelesspowerconsort
 | Initial state | Action | Result |
 |---|---|---|
 | OFF | Hold ~2 s | Cold start into RVH Main |
-| ACTIVE / IDLE | Short press | SCREEN OFF |
-| SCREEN OFF / STANDBY | Short press | ACTIVE |
+| ACTIVE | Short press | SCREEN OFF |
+| IDLE / SCREEN OFF / STANDBY | Short press | ACTIVE |
 | DEEP SLEEP | Press | Wake on GPIO6 if qualified, check battery and restore context per FC-13 |
 | Operating | Hold ~3 s | Power Menu |
 | Operating | Hold ~10 s | Software restart request, no guarantee if the MCU hangs |
@@ -119,4 +119,23 @@ Basic diagnostics are sufficient. A small conservative error in the charge estim
 - The baseline excludes a dedicated fuel gauge, current meter, power reporting and runtime prediction. Charging temperature protection remains in 02.2.
 - Determine warning levels and protection thresholds during qualification. Never rely solely on estimated percentage for protection. Check readings against a reference, invalid ADC handling and warnings under HW-T18 and PM-T12. No measurements yet.
 
-**Next:** 02.5 Power States. Endurance, charge circuit and qualification remain open.
+## 02.5 — Power States
+
+Approved initial settings. All four adjustable thresholds run from the last user activity. Brightness values are UI settings. Physical measurements are pending.
+
+| State | Condition | Brightness |
+|---|---|---:|
+| ACTIVE | User interaction | 100% |
+| IDLE | 15 s | 25% |
+| SCREEN OFF | 30 s | 0% |
+| STANDBY | 2 min | 0% |
+| DEEP SLEEP | 2 h or Critical Battery per FC-13 | 0% |
+| OFF | Manual or protective shutdown per 02.3 and FC-13 | 0% |
+| DOCK MODE | Idle while charging | 10% |
+
+- Touch, intentional motion, a short Power press and rotation when an encoder is integrated return IDLE, SCREEN OFF and STANDBY to ACTIVE. IDLE follows the latest wake table. With the screen dark, the first touch or rotation only wakes the device and sends no command.
+- Only Power may wake DEEP SLEEP if qualified. Radio traffic neither wakes the remote nor resets inactivity. OFF requires startup per 02.3.
+- Sleep Timers, Wake on Motion, Wake on Touch, Keep Awake and Dock Brightness (including 0%) complement ACTIVE/IDLE brightness settings. Preserve an accessible wake path. Keep Awake temporarily inhibits inactivity sleep while retaining battery protection.
+- Rotation wake is agreed for future integration. Qualify routing, approve the FC-05 input amendment and align FC-13 before implementation. Wake sources and endurance remain unverified.
+
+**Next:** 02.6 Hardware Qualification.
