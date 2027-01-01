@@ -19,3 +19,9 @@ The [MCU probe](docs/registers/MCU_Baseline.md) booted once with ESP-IDF 5.5.1 a
 ---
 
 The initial review on 20 December 2026 covers the evidence available so far. Earlier costs and hours remain incomplete.
+
+## 1 January 2027 · A rotary control for handheld use
+
+### DEC-003 — Keep the Waveshare screen and investigate mechanical clicks
+
+The user wanted the feel of a physical dial while retaining the portable remote and its 412 × 412 touchscreen. Mechanical clicks were sufficient, so [Plan A](docs/registers/Rotary_Plan_A.md) explores a passive ring without a motor controller. The [CrowPanel 1.46 fallback](docs/registers/Rotary_Plan_B.md) became Plan B. The larger 2.1-inch reference actually uses a smaller encoder. Board files identify both footprints, but donor fit and tactile feel still need physical evidence. FC-05 needs review before rotary input is implemented. Power design continues in parallel.
