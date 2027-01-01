@@ -49,3 +49,7 @@ The [power states](docs/en/02_Power_Supply_and_Battery_Management.md#025--power-
 ### DEC-009 — Schedule diagnostic programs after hardware planning
 
 Display, touch, motion and power checks share hardware. We agreed to finish hardware planning before writing new probes and to combine compatible checks. The [qualification plan](docs/en/02_Power_Supply_and_Battery_Management.md#026--hardware-qualification) separates stock-board, bench and assembled prototype evidence. No new tests ran.
+
+### DEC-010 — Spend rendering time on visible content
+
+The [graphics principles](docs/en/03_Display_and_Touch_System.md) prioritise visual quality while limiting rendering to active screens and brief transitions. Colour depth and achievable frame rates await comparison on hardware.
