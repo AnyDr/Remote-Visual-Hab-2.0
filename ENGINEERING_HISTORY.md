@@ -45,3 +45,7 @@ An earlier recharge is acceptable if the displayed estimate is conservative. [Ba
 ### DEC-008 — Set adjustable inactivity thresholds
 
 The [power states](docs/en/02_Power_Supply_and_Battery_Management.md#025--power-states) use a single inactivity clock. The latest wake table takes precedence for a short Power press in IDLE. The first touch or rotation on a dark screen must not send a command. Wake behaviour and energy use await qualification.
+
+### DEC-009 — Schedule diagnostic programs after hardware planning
+
+Display, touch, motion and power checks share hardware. We agreed to finish hardware planning before writing new probes and to combine compatible checks. The [qualification plan](docs/en/02_Power_Supply_and_Battery_Management.md#026--hardware-qualification) separates stock-board, bench and assembled prototype evidence. No new tests ran.

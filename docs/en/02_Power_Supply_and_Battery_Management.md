@@ -138,4 +138,18 @@ Approved initial settings. All four adjustable thresholds run from the last user
 - Sleep Timers, Wake on Motion, Wake on Touch, Keep Awake and Dock Brightness (including 0%) complement ACTIVE/IDLE brightness settings. Preserve an accessible wake path. Keep Awake temporarily inhibits inactivity sleep while retaining battery protection.
 - Rotation wake is agreed for future integration. Qualify routing, approve the FC-05 input amendment and align FC-13 before implementation. Wake sources and endurance remain unverified.
 
-**Next:** 02.6 Hardware Qualification.
+## 02.6 — Hardware Qualification
+
+The verification plan is agreed. Defer all new diagnostic programs until RVH hardware planning is complete. Then combine compatible checks in a shared probe. Obtain separate approval for implementation, Build, Flash and testing. Retain the [MCU Probe](../registers/MCU_Baseline.md) evidence and repeat accepted checks only with cause.
+
+| Phase | Conditions and checks | Verification criterion |
+|---|---|---|
+| A | Stock board. Record GPIO6/7, GPIO8 ADC, brightness, Light Sleep and Deep Sleep, wake reason and time to UI readiness | Compare events with 02.5. Check allowed and excluded wake sources, no commands on wake and context restoration. USB cannot prove battery retention |
+| B | Prepared bench. Compare ADC against a reference, check battery-only operation, USB/BAT transitions, OFF, voltages, mean and peak current per state, charging profile and heating | Check latch retention during startup and sleep, absence of unintended resets, data preservation on discharge and compliance with pack and circuit limits |
+| C | Assembled prototype. Repeat the agreed usage profile, check false wakes, enclosure and cell temperatures and wireless charging if fitted | Compare results with agreed endurance, latency and thermal budgets. Check ring and misalignment effects on charging |
+
+Cover HW-T03/04, HW-T11–18 and PM-T01–12 in [Appendix B](../../FUNCTIONAL_CONCEPT.md), including communications recovery and polling and synchronisation energy. Complete application-dependent checks during integration. Define numerical limits and conditions before testing. Record revision, firmware, source, load, method, measurements and deviations.
+
+## 02.7 — Documentation
+
+Chapter plan agreed. Phases A–C are NOT TESTED. Endurance, pack and charger selection, thresholds and physical qualification remain open. Planning completion does not establish implementation readiness.
