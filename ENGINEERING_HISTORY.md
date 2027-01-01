@@ -77,3 +77,7 @@ The [display power plan](docs/en/03_Display_and_Touch_System.md#036--display--to
 ### DEC-016 — Share display and power test evidence
 
 The [display qualification plan](docs/en/03_Display_and_Touch_System.md#037--diagnostics--hardware-qualification) reuses sleep and wake measurements under matching conditions. Performance and endurance targets remain provisional. Hardware tests are pending.
+
+### DEC-017 — Keep motion effects independent of wake detection
+
+[Motion and orientation](docs/en/04_Motion_and_Orientation_System.md) includes optional auto-rotation, face-down blanking and decorative parallax. Disabling rotation must remove its workload while preserving pickup detection. The expander wake path remains unverified.
