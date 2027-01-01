@@ -57,3 +57,7 @@ The [graphics principles](docs/en/03_Display_and_Touch_System.md) prioritise vis
 ### DEC-011 — Test RGB888 first
 
 For [display transfers](docs/en/03_Display_and_Touch_System.md#032--display-interface--dma), the user prioritised colour quality. The ideal bus budget supports a 60 FPS trial. Panel support, throughput and energy remain unmeasured. Keep buffers owned by DMA until transfer completion.
+
+### DEC-012 — Start with two partial RGB888 buffers
+
+The [buffer plan](docs/en/03_Display_and_Touch_System.md#033--graphics-memory--buffers) starts at 32 rows per buffer to limit internal SRAM use. Compare smaller buffers after hardware planning. The integrated memory budget remains open.

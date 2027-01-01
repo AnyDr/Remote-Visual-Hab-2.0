@@ -21,3 +21,11 @@ At 412 × 412 an RGB888 frame holds 509,232 bytes. Four bits per clock at 80 MHz
 HW-F04. Return a buffer to the renderer only after on_color_trans_done confirms the entire transfer. Check error handling, tearing and stability. Profile render and transfer times separately, frame and update rates, area, bytes, missed deadlines and DMA errors. Section 03.3 covers buffer sizing and placement.
 
 [SPD2010 driver](https://github.com/AnyDr/Remote/blob/9918c67838fc9df9f7fcf46844772d885f0863b2/main/LCD_Driver/esp_lcd_spd2010/esp_lcd_spd2010.c) · [ESP-IDF 5.5.1 SPI LCD](https://github.com/espressif/esp-idf/blob/v5.5.1/components/esp_lcd/spi/esp_lcd_panel_io_spi.c)
+
+## 03.3 — Graphics Memory & Buffers
+
+Use partial rendering without a persistent full framebuffer. Allocate two aligned DMA buffers and descriptors in internal SRAM. Start with 32 RGB888 rows per buffer (412 × 32 × 3 = 39,552 bytes, 77.25 KiB per pair). Compare 16, 24 and 32 rows. Check alignment, temporary copies and DMA completion for partial regions. Additional layers and possible ARGB8888 conversion are outside this calculation.
+
+Use PSRAM for large assets and temporary layers where suitable. Bound the cache, evict least recently used available assets and release transient objects after transitions. Under memory pressure reclaim cache, simplify effects and fall back to Flash assets while preserving control. Size the cache against the overall budget. Check peak memory, allocation failures and stability over repeated screen changes after hardware planning.
+
+Next is 03.4 Backlight Management.
