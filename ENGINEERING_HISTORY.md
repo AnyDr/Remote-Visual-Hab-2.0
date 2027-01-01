@@ -33,3 +33,7 @@ The [power architecture review](docs/en/02_Power_Supply_and_Battery_Management.m
 ### DEC-005 — Make wireless charging a high-priority design objective
 
 Round pouch packs appeared to fit the portable rotary enclosure, notably a 45 mm by 6 mm candidate. The [battery study](docs/en/02_Power_Supply_and_Battery_Management.md#022--battery--charging) records protected 1S candidates in the 1000–1500 mAh study range, but their charge-current limits are below the stock ETA6098 setting. The user emphasised wireless charging as highly desirable for everyday convenience. Reserve enclosure space for that option now; no receiver, pack, charge-circuit modification, measured endurance or certification has been approved. The autonomy target remains to be determined.
+
+### DEC-006 — Show charging status at low brightness
+
+The user approved the [power controls](docs/en/02_Power_Supply_and_Battery_Management.md#023--power-control) and a dim charging screen. The remote can stay logically off while external power keeps the board alive. The next design question is which charging states the hardware can reliably identify. No charge circuit or final button timings were selected.

@@ -80,4 +80,34 @@ Wireless charging study: retain a non-metallic charging window if appropriate; r
 
 References: [WPC — components and subsystems](https://www.wirelesspowerconsortium.com/knowledge-base/testing-and-certification/qi-components-and-subsystems/) · [TI 5 W Qi receiver evaluation reference](https://www.ti.com/tool/BQ51013CEVM) · [ETA6098 V1.1](https://www.eta-semi.com/wp-content/uploads/2022/03/ETA6098_V1.1.pdf).
 
-**Next:** close the autonomy requirement; then 02.3 Power Control. Exact pack/charger selection and wireless integration remain open pending mechanical design, source review and qualification. 02.4–02.7 (Battery Monitoring, Power States, Hardware Qualification, Documentation) remain open.
+## 02.3 — Power Control
+
+**Status:** Behaviour approved. Implementation and hardware qualification pending. Timings are provisional.
+
+### Power button
+
+| Initial state | Action | Result |
+|---|---|---|
+| OFF | Hold ~2 s | Cold start into RVH Main |
+| ACTIVE / IDLE | Short press | SCREEN OFF |
+| SCREEN OFF / STANDBY | Short press | ACTIVE |
+| DEEP SLEEP | Press | Wake on GPIO6 if qualified, check battery and restore context per FC-13 |
+| Operating | Hold ~3 s | Power Menu |
+| Operating | Hold ~10 s | Software restart request, no guarantee if the MCU hangs |
+
+Power Menu offers Power Off, Restart, Deep Sleep and Cancel. Ordinary Power Off and Restart require swipe confirmation. Cancel restores the previous screen. A start or wake press must not trigger another action after boot.
+
+### Startup and shutdown
+
+Assert GPIO7 early, identify the startup reason and check voltage before applying full load. Follow FC-13 if power is insufficient. On normal cold start, initialise required components, load configuration, open RVH Main and refresh communications without replaying commands.
+
+On shutdown, block new commands, bound the wait for pending operations, save required data, close microSD operations, stop radio and audio, blank the display and release GPIO7. Check key release. Use logical OFF while external power remains. The charging screen can operate separately from the main interface.
+
+### Charging and Dock Mode
+
+- Connecting power during use must preserve control. On removal continue on a healthy battery with sufficient voltage. In STANDBY show status briefly if connection is detected. Preserve FC-13 Deep Sleep wake policy.
+- When connected from OFF, show dimmed charging status without opening the main interface. Charge completion must not start the remote. On removal from this state return to hardware OFF where supported.
+- The agreed Dock Mode minimum is a dimmed charging status screen. Show available battery level with data quality. Distinguish external power, charging and charge completion. Use Unknown or N/A per FC-10 where evidence is unavailable. Clock, room temperature, device summary, night mode, brightness and display duration remain open.
+- Qualify USB and future wireless paths separately for source and status detection, transitions under load, unintended commands, heating and display power. Consider the onboard charger and a dedicated wireless-path charger. Circuit selection remains open.
+
+**Next:** 02.4 Battery Monitoring. Endurance, components and qualification under 02.2 remain open. See also PM-T01–PM-T12 and HW-T18.
