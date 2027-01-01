@@ -28,4 +28,19 @@ Use partial rendering without a persistent full framebuffer. Allocate two aligne
 
 Use PSRAM for large assets and temporary layers where suitable. Bound the cache, evict least recently used available assets and release transient objects after transitions. Under memory pressure reclaim cache, simplify effects and fall back to Flash assets while preserving control. Size the cache against the overall budget. Check peak memory, allocation failures and stability over repeated screen changes after hardware planning.
 
-Next is 03.4 Backlight Management.
+## 03.4 — Backlight Management
+
+Use LEDC on GPIO5. Start qualification with 5 kHz PWM at 13 bits. Exclude an ambient light sensor. RTC Night Mode provides a configurable interval and brightness limits for ACTIVE and DOCK. The 23:00–07:00 interval is illustrative.
+
+| Setting | Range | Default |
+|---|---|---|
+| ACTIVE | 1–100% | 100% |
+| IDLE | 1–100%, capped at ACTIVE | 25% |
+| DOCK | 0–100% | 10% |
+| Smooth transitions | On/off | On |
+
+Enable the backlight only after the first valid frame at startup and resume. Initial fade durations in ms are 300 at startup, 150 on wake and IDLE → ACTIVE, 800 for ACTIVE → IDLE, 500 for IDLE → SCREEN OFF and 500 on entering DOCK. Activity immediately interrupts dimming. Manual adjustment should respond without perceptible delay.
+
+Use a perceived brightness lookup table. Gamma 2.2 is a comparison candidate. Qualify minimum stable output, DOCK readability, full off at 0%, flash-free startup and interrupted fades after hardware planning.
+
+Next is 03.5 Touch Controller.

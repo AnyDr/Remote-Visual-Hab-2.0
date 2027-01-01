@@ -61,3 +61,7 @@ For [display transfers](docs/en/03_Display_and_Touch_System.md#032--display-inte
 ### DEC-012 — Start with two partial RGB888 buffers
 
 The [buffer plan](docs/en/03_Display_and_Touch_System.md#033--graphics-memory--buffers) starts at 32 rows per buffer to limit internal SRAM use. Compare smaller buffers after hardware planning. The integrated memory budget remains open.
+
+### DEC-013 — Schedule night brightness using the RTC
+
+The user excluded an ambient light sensor. [Backlight management](docs/en/03_Display_and_Touch_System.md#034--backlight-management) uses separate brightness settings and interruptible fades. Low-level visibility and timing await qualification.
