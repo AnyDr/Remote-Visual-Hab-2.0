@@ -110,4 +110,13 @@ On shutdown, block new commands, bound the wait for pending operations, save req
 - The agreed Dock Mode minimum is a dimmed charging status screen. Show available battery level with data quality. Distinguish external power, charging and charge completion. Use Unknown or N/A per FC-10 where evidence is unavailable. Clock, room temperature, device summary, night mode, brightness and display duration remain open.
 - Qualify USB and future wireless paths separately for source and status detection, transitions under load, unintended commands, heating and display power. Consider the onboard charger and a dedicated wireless-path charger. Circuit selection remains open.
 
-**Next:** 02.4 Battery Monitoring. Endurance, components and qualification under 02.2 remain open. See also PM-T01–PM-T12 and HW-T18.
+## 02.4 — Battery Monitoring
+
+Basic diagnostics are sufficient. A small conservative error in the charge estimate is acceptable if it simply prompts earlier charging. FC-12 and FC-13 protection requirements remain in force.
+
+- Use the onboard GPIO8 ADC. Check calibration and filtering under load. Show voltage in V in diagnostics, estimated percentage and a low battery warning in the UI.
+- In Dock Mode show only supported status. External power alone does not confirm charging. Show Unknown for unreliable data without substituting zero.
+- The baseline excludes a dedicated fuel gauge, current meter, power reporting and runtime prediction. Charging temperature protection remains in 02.2.
+- Determine warning levels and protection thresholds during qualification. Never rely solely on estimated percentage for protection. Check readings against a reference, invalid ADC handling and warnings under HW-T18 and PM-T12. No measurements yet.
+
+**Next:** 02.5 Power States. Endurance, charge circuit and qualification remain open.

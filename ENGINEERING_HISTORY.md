@@ -37,3 +37,7 @@ Round pouch packs appeared to fit the portable rotary enclosure, notably a 45 mm
 ### DEC-006 — Show charging status at low brightness
 
 The user approved the [power controls](docs/en/02_Power_Supply_and_Battery_Management.md#023--power-control) and a dim charging screen. The remote can stay logically off while external power keeps the board alive. The next design question is which charging states the hardware can reliably identify. No charge circuit or final button timings were selected.
+
+### DEC-007 — Keep battery diagnostics simple
+
+An earlier recharge is acceptable if the displayed estimate is conservative. [Battery monitoring](docs/en/02_Power_Supply_and_Battery_Management.md#024--battery-monitoring) uses the onboard ADC as the design baseline. We left dedicated gauging and runtime prediction out of scope while retaining independent protection requirements. Measurement accuracy remains unverified.
