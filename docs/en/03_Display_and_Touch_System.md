@@ -43,4 +43,14 @@ Enable the backlight only after the first valid frame at startup and resume. Ini
 
 Use a perceived brightness lookup table. Gamma 2.2 is a comparison candidate. Qualify minimum stable output, DOCK readability, full off at 0%, flash-free startup and interrupted fades after hardware planning.
 
-Next is 03.5 Touch Controller.
+## 03.5 — Touch Controller
+
+SPD2010, I²C SDA GPIO11 / SCL GPIO10, TP_INT GPIO4, TP_RST EXIO1. Legacy address 0x53. An interrupt triggers a read in task context. Avoid continuous idle polling. Allow supplementary polling during motion.
+
+RVH recognises gestures. Single-finger input covers taps, double taps, long press, sustained hold, swipes, linear and circular drags. Follow FC-05 navigation. Hardware gestures and multi-touch remain exploratory.
+
+Keep one gesture owner until release or cancellation. Priority descends from modal window to active control, local element, screen navigation and global navigation. Leaving the control does not transfer ownership. Hitboxes follow the geometry including arcs, with controlled expansion. Exclude decoration and hidden elements. Filter jitter, distinguish swipes from taps, suppress duplicates and unintended input during transitions. Consume the entire wake touch until release.
+
+For HW-F03 validate lengths before reading, packet layout, point counts, coordinates and I²C results. Bound retries, handle stuck contacts and qualify touch recovery without restarting the device. Track status, I²C errors, invalid packets and recoveries. Developer Mode adds coordinates, point count, latency and hitbox overlays. HW-T03/04 remain pending.
+
+Next is 03.6 Display & Touch Power Management.

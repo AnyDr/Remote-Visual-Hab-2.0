@@ -65,3 +65,7 @@ The [buffer plan](docs/en/03_Display_and_Touch_System.md#033--graphics-memory--b
 ### DEC-013 — Schedule night brightness using the RTC
 
 The user excluded an ambient light sensor. [Backlight management](docs/en/03_Display_and_Touch_System.md#034--backlight-management) uses separate brightness settings and interruptible fades. Low-level visibility and timing await qualification.
+
+### DEC-014 — Keep gesture ownership through release
+
+The [touch design](docs/en/03_Display_and_Touch_System.md#035--touch-controller) keeps a drag with its original control so it cannot turn into navigation. Consume wake touches through release. Legacy packet handling still needs correction and qualification.
