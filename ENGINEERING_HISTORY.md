@@ -53,3 +53,7 @@ Display, touch, motion and power checks share hardware. We agreed to finish hard
 ### DEC-010 — Spend rendering time on visible content
 
 The [graphics principles](docs/en/03_Display_and_Touch_System.md) prioritise visual quality while limiting rendering to active screens and brief transitions. Colour depth and achievable frame rates await comparison on hardware.
+
+### DEC-011 — Test RGB888 first
+
+For [display transfers](docs/en/03_Display_and_Touch_System.md#032--display-interface--dma), the user prioritised colour quality. The ideal bus budget supports a 60 FPS trial. Panel support, throughput and energy remain unmeasured. Keep buffers owned by DMA until transfer completion.

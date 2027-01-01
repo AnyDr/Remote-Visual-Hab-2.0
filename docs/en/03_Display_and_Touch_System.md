@@ -10,4 +10,14 @@ Approved for Waveshare 1.46″, SPD2010, 412 × 412. Maximise visual quality wit
 - Redraw changed regions and skip unchanged widgets. Precompute static effects where practical and bound cache size. Stop rendering and animations while the display is off.
 - Preliminary targets are up to 60 FPS for transitions, 30–60 FPS for active control and up to 30 FPS for dynamic indicators. Static content and clocks refresh when displayed data changes. Actual performance is unmeasured.
 - Compare RGB565, higher internal precision with dithered RGB565 output and higher wire depth if supported. Compare quality, frame time, memory and energy on identical scenes. Formats and buffers remain open.
-- Next is 03.2 Display Interface & DMA. Review HW-F04 before driver reuse. HW-T03/04 follow hardware planning.
+- Review HW-F04 before driver reuse. HW-T03/04 follow hardware planning.
+
+## 03.2 — Display Interface & DMA
+
+RGB888 (24 bits per pixel) is the first test format. Target SPI2 QSPI at 80 MHz, asynchronous DMA, two buffers, changed-region updates and up to 60 FPS during animations. Evaluate TE on GPIO18. Clock stability, panel format, visual quality and frame rate await qualification.
+
+At 412 × 412 an RGB888 frame holds 509,232 bytes. Four bits per clock at 80 MHz give an ideal 40 MB/s and a minimum 12.73 ms per frame before overhead. Retain RGB565 for comparison.
+
+HW-F04. Return a buffer to the renderer only after on_color_trans_done confirms the entire transfer. Check error handling, tearing and stability. Profile render and transfer times separately, frame and update rates, area, bytes, missed deadlines and DMA errors. Section 03.3 covers buffer sizing and placement.
+
+[SPD2010 driver](https://github.com/AnyDr/Remote/blob/9918c67838fc9df9f7fcf46844772d885f0863b2/main/LCD_Driver/esp_lcd_spd2010/esp_lcd_spd2010.c) · [ESP-IDF 5.5.1 SPI LCD](https://github.com/espressif/esp-idf/blob/v5.5.1/components/esp_lcd/spi/esp_lcd_panel_io_spi.c)
