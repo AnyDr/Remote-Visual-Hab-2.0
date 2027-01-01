@@ -25,3 +25,7 @@ The initial review on 20 December 2026 covers the evidence available so far. Ear
 ### DEC-003 — Keep the Waveshare screen and investigate mechanical clicks
 
 The user wanted the feel of a physical dial while retaining the portable remote and its 412 × 412 touchscreen. Mechanical clicks were sufficient, so [Plan A](docs/registers/Rotary_Plan_A.md) explores a passive ring without a motor controller. The [CrowPanel 1.46 fallback](docs/registers/Rotary_Plan_B.md) became Plan B. The larger 2.1-inch reference actually uses a smaller encoder. Board files identify both footprints, but donor fit and tactile feel still need physical evidence. FC-05 needs review before rotary input is implemented. Power design continues in parallel.
+
+### DEC-004 — Retain the power circuit, distinguish sleep from power-off
+
+The [power architecture review](docs/en/02_Power_Supply_and_Battery_Management.md) found the ETA6098 set nominally to 2 A by R8 and several possible persistent loads, including the transistor latch, power LED and amplifier. We kept the existing power architecture and its power key, with the FC-13 sleep policy intact. Deep Sleep is not a hardware disconnect. Charging compatibility and actual consumption must be measured before modifying the board. The battery will be selected from scratch in 02.2. No firmware or hardware test has been performed for this decision.

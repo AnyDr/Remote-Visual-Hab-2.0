@@ -1,0 +1,53 @@
+# 02 — Power Supply & Battery Management
+
+**Status:** 02.1 approved on 2027-01-01. Schematic review only; physical qualification pending. 02.2 Battery & Charging is next. No hardware modifications or firmware implementation approved.
+
+[Functional Concept — FC-13](../../FUNCTIONAL_CONCEPT.md) · [Main Controller](01_Main_Controller.md) · [Legacy Hardware Audit](../registers/Legacy_Hardware_Audit.md) · [Русский](../ru/02_Power_Supply_and_Battery_Management.md)
+
+## 02.1 — Power Architecture
+
+### Approved decisions
+
+| ID | Decision |
+|---|---|
+| PWR-01 | Retain the existing Waveshare power architecture as the baseline. Do not redesign the power board without evidence and a separate decision. |
+| PWR-02 | Use the onboard power button and MCU-controlled battery power latch. Qualify cold start, retention, reset, USB transitions and shutdown. |
+| PWR-03 | Retain the FC-13 states; distinguish MCU Deep Sleep from hardware OFF. Individually powered peripherals may only be put into their supported low-power modes on the existing board. |
+| PWR-04 | Measure whole-board current and actual charging behaviour before considering hardware modifications. |
+| PWR-05 | Select the battery only after checking compatibility with the ETA6098 charge profile, electrical protection and enclosure. |
+
+### Schematic topology and interfaces
+
+Source: the pinned Waveshare schematic below; confirm physical board revision and populated parts. USB-C VBUS (USB_5V, nominal 5 V) feeds the ETA6098 charger and VCC via D3 (MBR230LSFT1G), independently of the battery latch. CC pins have 5.1 kΩ pull-downs, not a PD negotiation controller. Do not apply a higher USB voltage; charger OVP does not protect the direct VCC path. J1 is a single-cell battery connector (pin 1 BAT, pin 2 GND according to schematic); verify connector family, polarity and ratings before connection.
+
+| Signal / component | Purpose and constraint |
+|---|---|
+| Q1/Q2 AO3401, T1 S8050 | Battery-to-VCC switch. Pressing Key1 enables Q1; GPIO7 HIGH (BAT_Control) drives T1 to latch it. GPIO7 LOW releases the latch after the key is released. Q2 is controlled by USB_5V and nominally isolates the battery supply path during USB operation. Qualify switchover and fallback when USB is removed. |
+| GPIO6 / Key_BAT | Active-low power-key input. Candidate RTC wake source from Deep Sleep; qualify together with GPIO7 retention and boot handover. |
+| U4 MP1605GTF-Z | Buck converter from VCC; EN tied to VCC, common 3.3 V rail. 0.6 V feedback with 200 kΩ / 44.2 kΩ gives approximately 3.315 V. Manufacturer rating up to 2 A, VIN 2.3–5.5 V; this does not establish board current capability or usable battery voltage down to 2.3 V. No boost when battery voltage falls. |
+| GPIO8 / BAT_ADC | R5 200 kΩ / R11 100 kΩ, C9 100 nF. Nominal divider 3:1; at 4.2 V input, 1.4 V ADC. Divider draws 14 µA at 4.2 V even when main rail is off. Calibrate ADC; check leakage/backfeed into the unpowered MCU. |
+| GPIO5 | PWM LCD backlight switch; separate LCD sleep command requires driver qualification. |
+| ETA6098 / R8 82 kΩ | Typical 2 A CC charge current, 4.2 V CV (4.16–4.24 V), 200 mA preconditioning, 130 mA termination per datasheet. No MCU charge enable/current control, cell NTC input or direct STAT feedback on schematic. STAT drives a charge LED; no verified fuel gauge/current sensor. No independent cell-protection circuit identified on board. |
+| PCF85063ATL / J2 | RTC supply via D2 from 3V3 and separate backup connector. Verify backup cell type, voltage, charge path and leakage before fitting any cell. |
+
+The LCD, touch, IMU, SD, microphone, DAC and I/O expander share the 3.3 V rail; audio amplifier NS8002 has VCC through R37. DAC XSMT is tied high and amplifier SD is tied low (active amplifier). DAC may enter automatic power save when audio clocks stop. No separately switched supply rails are identified for these devices. Touch INT is GPIO4; IMU interrupts pass through TCA9554PWR. The expander INT is shown on GPIO0, a boot-strapping pin: confirm assembly, interrupt behaviour and boot/wake interactions before relying on it. Do not assert hardware support until tested.
+
+### Power implications and open checks
+
+- Estimated continuous loads with the latch held: T1 base drive ~2.6 mA (3.3 V, assumed VBE 0.7 V, R7 1 kΩ), VCC power LED ~1 mA (depends on LED Vf and VCC), NS8002 quiescent current typical 6 mA from datasheet. Order of 9–10 mA combined is an illustrative estimate, not a measured board current or a guaranteed minimum. Other loads and operating conditions remain unknown. Deep Sleep is not a battery disconnect.
+- OFF releases the main battery-powered rail when USB is absent; the charger and BAT divider remain connected. USB powers VCC even if the latch is released. Check residual current, transitions and unintended backfeed; do not use OFF as a substitute for cell protection.
+- Low/critical/minimum-safe battery thresholds must be derived from battery specifications, regulation and sag under actual loads. Verify charging voltage/current/temperature; include source and connector current budgets and simultaneous load. The charger’s internal thermal control does not measure cell temperature.
+- Preserve the FC-13 wake policy (touch/motion before Deep Sleep; power key only from Deep Sleep if feasible without modification). Keep GPIO7 held as required for Deep Sleep. Ensure key release and latch retention through sleep and startup; verify boot from battery and USB separately. No numeric inactivity or battery thresholds approved yet.
+- Hardware checks are pending: HW-T11–HW-T18 / PM-T01–PM-T12 and MCU-T08/T09 as applicable. Include real ACTIVE/IDLE/SCREEN OFF/STANDBY/DEEP SLEEP/OFF current, ADC calibration, power-key/USB transitions, charger current and thermal behaviour. Include closed encoder contact leakage in future Plan A tests. No PASS claimed.
+
+### Primary sources
+
+- [Waveshare official schematic, pinned revision](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.46/blob/119d787ed8361a0d4764fce58e34b74e658adc66/hardware/schematic/ESP32-S3-Touch-LCD-1.46-Schematic.pdf)
+- [Waveshare board documentation](https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.46)
+- [ETA6098 V1.1 manufacturer datasheet](https://www.eta-semi.com/wp-content/uploads/2022/03/ETA6098_V1.1.pdf)
+- [MPS MP1605](https://www.monolithicpower.com/en/products/power-management/switching-converters-controllers/mp1605.html)
+- [NS8002 manufacturer datasheet, hosted copy](https://datasheet4u.com/pdf/737821/NS8002.pdf)
+- [TI PCM5101A](https://www.ti.com/product/PCM5101A)
+- [ESP-IDF v5.5.1 Sleep Modes](https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32s3/api-reference/system/sleep_modes.html)
+
+**Next:** 02.2 Battery & Charging — battery selection from scratch, charging profile, protection, mechanical constraints and autonomy. 02.3–02.7 (Power Control, Battery Monitoring, Power States, Hardware Qualification, Documentation) remain open.
