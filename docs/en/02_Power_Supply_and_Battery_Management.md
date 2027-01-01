@@ -1,6 +1,6 @@
 # 02 — Power Supply & Battery Management
 
-**Status:** 02.1 approved on 2027-01-01. Schematic review only; physical qualification pending. 02.2 Battery & Charging is next. No hardware modifications or firmware implementation approved.
+**Status:** 02.1 approved on 2027-01-01. Schematic review only; physical qualification pending. 02.2 Battery & Charging design direction agreed; autonomy target and component qualification open. No hardware modifications or firmware implementation approved.
 
 [Functional Concept — FC-13](../../FUNCTIONAL_CONCEPT.md) · [Main Controller](01_Main_Controller.md) · [Legacy Hardware Audit](../registers/Legacy_Hardware_Audit.md) · [Русский](../ru/02_Power_Supply_and_Battery_Management.md)
 
@@ -50,4 +50,34 @@ The LCD, touch, IMU, SD, microphone, DAC and I/O expander share the 3.3 V rail; 
 - [TI PCM5101A](https://www.ti.com/product/PCM5101A)
 - [ESP-IDF v5.5.1 Sleep Modes](https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32s3/api-reference/system/sleep_modes.html)
 
-**Next:** 02.2 Battery & Charging — battery selection from scratch, charging profile, protection, mechanical constraints and autonomy. 02.3–02.7 (Power Control, Battery Monitoring, Power States, Hardware Qualification, Documentation) remain open.
+## 02.2 — Battery & Charging
+
+**Status:** Design direction agreed 2027-01-01. Exact battery, usable capacity, autonomy target, charge profile, charging circuit and physical fit are not yet approved/qualified. Wireless charging is a high-priority desired function, not an unconditional Release acceptance requirement.
+
+### Agreed design direction
+
+- Select a protected 1S Li-ion polymer pouch pack from scratch: nominal 3.7 V, 4.2 V charge voltage, documented charge/discharge limits, cell protection against overcharge, overdischarge, overcurrent and short circuit. Provide temperature-limit control appropriate to the pack; the MCU die and charger die temperatures do not represent the cell temperature.
+- Study 1000–1500 mAh and favour a round pack for efficient packaging. Preserve safe clearances, protect the pouch against compression, puncture and the rotary mechanism, and allow service replacement. The range is for packaging studies, not a final capacity requirement.
+- Preserve the native USB-C service/charging path. Treat wireless charging as a high-priority design objective; reserve space in the enclosure from the outset. Qi receiver and docking geometry are candidates, not selected components.
+
+### Battery candidates — no purchase or electrical approval
+
+| Model | Form / nominal size | Capacity | Max charge | Max continuous discharge | PCM | Mass |
+|---|---|---:|---:|---:|---|---:|
+| [LPR604543](https://www.lipobattery.us/round-lipo-battery-lpr604543-3-7v-1050mah-3-89wh-with-protection-circuit-and-wires-30mm/) | Round Ø45 × 6 mm | 1050 mAh | 525 mA | 1050 mA | Yes | 21 g |
+| [LPR755040](https://www.lipobattery.us/round-lipo-battery-lpr755040-3-7v-1500mah-5-55wh-with-protection-circuit-and-wires-50mm/) | Round Ø50 × 7.5 mm | 1500 mAh | 750 mA | 1500 mA | Yes | 30 g |
+| [LP803040](https://www.li-polymer-battery.com/wp-content/uploads/2021/11/LP803040-1000mAh-datasheet.pdf) | Rectangular 40 × 30 × 8 mm | 1000 mAh | 500 mA | 1000 mA | Yes | ~20 g |
+
+Manufacturer nominal dimensions exclude any unverified wire, PCM or assembly allowances. LPR604543 is the preferred packaging candidate (module cover Ø44.77 mm), not the approved battery. For LPR755040 the [manufacturer PDF](https://www.lipobatteries.net/wp-content/uploads/2021/03/Round-LPR755040.pdf) gives a conflicting Wh rating versus its product page; 3.7 V × 1.5 Ah gives nominal 5.55 Wh. Confirm current revision and all limits. The listed packs have no NTC as supplied; temperature protection remains open.
+
+All three charge-current ratings are below the schematic's typical 2 A CC setting. **Do not connect them to the unqualified stock charging circuit.** Compare qualified high-charge-current packs, a compatible R8 current-setting change (investigate first), and a replacement charge controller if needed. Lowering CC alone is insufficient proof: ETA6098 datasheet lists 200 mA preconditioning and 130 mA termination; check the complete charge profile, voltage tolerances, connector, USB budget, cell limits and thermal behaviour before approval. No modification authorised.
+
+### Autonomy and wireless charging
+
+Illustrative available capacity 80% of nameplate (not measured) gives 840 / 1200 mAh for 1050 / 1500 mAh. At mean battery currents 10 / 25 / 50 / 100 / 200 mA, arithmetic endurance is respectively 84 / 33.6 / 16.8 / 8.4 / 4.2 h and 120 / 48 / 24 / 12 / 6 h. Actual usable capacity and duty cycle require measured evidence. Required typical-use autonomy is still open; do not assume one-day or multi-day target approved.
+
+Wireless charging study: retain a non-metallic charging window if appropriate; reserve RX coil, shielding, receiver, wiring and tolerance space. Evaluate coupling/misalignment, metallic encoder and enclosure interaction, foreign-object detection, temperature at the cell and surface, source isolation (no USB backfeed), charging while operating and receiver standby loss. A 5 W-class receiver is a candidate class, not an approved rating: the nominal stock charge setting alone could demand ~8.4 W at 4.2 V, before board load and conversion losses. Do not equate receiver output with charge-current capability. Establish power path, thermal design, charge profile and measured performance before approval. A component's compatibility does not certify the assembled device.
+
+References: [WPC — components and subsystems](https://www.wirelesspowerconsortium.com/knowledge-base/testing-and-certification/qi-components-and-subsystems/) · [TI 5 W Qi receiver evaluation reference](https://www.ti.com/tool/BQ51013CEVM) · [ETA6098 V1.1](https://www.eta-semi.com/wp-content/uploads/2022/03/ETA6098_V1.1.pdf).
+
+**Next:** close the autonomy requirement; then 02.3 Power Control. Exact pack/charger selection and wireless integration remain open pending mechanical design, source review and qualification. 02.4–02.7 (Battery Monitoring, Power States, Hardware Qualification, Documentation) remain open.

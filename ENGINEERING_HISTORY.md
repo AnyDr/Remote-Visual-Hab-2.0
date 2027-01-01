@@ -29,3 +29,7 @@ The user wanted the feel of a physical dial while retaining the portable remote 
 ### DEC-004 — Retain the power circuit, distinguish sleep from power-off
 
 The [power architecture review](docs/en/02_Power_Supply_and_Battery_Management.md) found the ETA6098 set nominally to 2 A by R8 and several possible persistent loads, including the transistor latch, power LED and amplifier. We kept the existing power architecture and its power key, with the FC-13 sleep policy intact. Deep Sleep is not a hardware disconnect. Charging compatibility and actual consumption must be measured before modifying the board. The battery will be selected from scratch in 02.2. No firmware or hardware test has been performed for this decision.
+
+### DEC-005 — Make wireless charging a high-priority design objective
+
+Round pouch packs appeared to fit the portable rotary enclosure, notably a 45 mm by 6 mm candidate. The [battery study](docs/en/02_Power_Supply_and_Battery_Management.md#022--battery--charging) records protected 1S candidates in the 1000–1500 mAh study range, but their charge-current limits are below the stock ETA6098 setting. The user emphasised wireless charging as highly desirable for everyday convenience. Reserve enclosure space for that option now; no receiver, pack, charge-circuit modification, measured endurance or certification has been approved. The autonomy target remains to be determined.
