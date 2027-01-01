@@ -53,4 +53,16 @@ Keep one gesture owner until release or cancellation. Priority descends from mod
 
 For HW-F03 validate lengths before reading, packet layout, point counts, coordinates and I²C results. Bound retries, handle stuck contacts and qualify touch recovery without restarting the device. Track status, I²C errors, invalid packets and recoveries. Developer Mode adds coordinates, point count, latency and hitbox overlays. HW-T03/04 remain pending.
 
-Next is 03.6 Display & Touch Power Management.
+## 03.6 — Display & Touch Power Management
+
+Reliable, responsive touch wake takes priority before DEEP SLEEP. Prefer lighter sleep when deeper sleep saves little energy and noticeably delays interaction. See [power states and brightness](02_Power_Supply_and_Battery_Management.md), section 02.5.
+
+- ACTIVE and IDLE keep LCD and touch active. Minimise redraws in IDLE. Update only changed data in DOCK.
+- In SCREEN OFF and STANDBY blank the backlight and stop rendering. Compare A — LCD Sleep with low-power touch detection, B — Display OFF with active touch, C — active LCD with backlight off and active touch. Qualify GPIO4 in Light Sleep. Touch operation during LCD Sleep remains unverified.
+- In DEEP SLEEP minimise LCD and touch power and exclude touch wake. Only Power may wake the unit per FC-13. Hardware OFF without external power removes the main rails.
+
+Before sleep stop animations, drain DMA, save context, fade out, set the LCD mode and arm permitted wake sources. On wake identify the source and restore interfaces, LCD, touch and context. Restore networking in parallel. Enable backlight after the first valid frame. Suppress the wake gesture through release.
+
+Provisional first-correct-image targets in ms are IDLE ≤50, SCREEN OFF ≤200, STANDBY ≤300, DEEP SLEEP ≤1500 and cold boot ≤2500. Measure time to target brightness separately. Under 02.6 check image retention, reinitialisation needs, board current, flashes, artefacts, false wakes and repeatability. Tests pending.
+
+Next is 03.7 Diagnostics & Hardware Qualification.

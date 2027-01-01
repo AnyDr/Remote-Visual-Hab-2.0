@@ -69,3 +69,7 @@ The user excluded an ambient light sensor. [Backlight management](docs/en/03_Dis
 ### DEC-014 — Keep gesture ownership through release
 
 The [touch design](docs/en/03_Display_and_Touch_System.md#035--touch-controller) keeps a drag with its original control so it cannot turn into navigation. Consume wake touches through release. Legacy packet handling still needs correction and qualification.
+
+### DEC-015 — Preserve touch wake before Deep Sleep
+
+The [display power plan](docs/en/03_Display_and_Touch_System.md#036--display--touch-power-management) compares three panel modes because touch availability during LCD Sleep is unverified. First-image timing and the backlight ramp will be measured separately during power qualification.
